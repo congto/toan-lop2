@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  BÀI TẬP TƯƠNG TÁC - TOÁN LỚP 2 - BUỔI 6
+  "Bài toán nhiều hơn, ít hơn dạng đơn"
+  Biên soạn nội dung gốc (Excel): Cô giáo Ngô Thị Thắm
+  ----------------------------------------------------------------------------
+  GHI CHÚ DỮ LIỆU (đọc kỹ trước khi sửa):
+  - Nguồn: file Excel "De_Toan_Lop_2_Buoi_6.xlsx", 1 sheet "Đề Bài Về Nhà".
+  - File Excel GỐC KHÔNG chứa đáp án (cột C chỉ là chỗ trống "...."). Toàn bộ
+    đáp án dưới đây được TÍNH TỪ ĐỀ BÀI, không tự ý thêm/bớt câu hỏi.
+  - Tổng số câu giữ nguyên: 15 câu trắc nghiệm (Bài 1-15) + 4 câu tự luận
+    (Câu 1-4) = 19 câu. KHÔNG bỏ sót câu nào.
+  - Quy ước chuyển đổi: mỗi bài đố có đáp án là MỘT con số -> dạng "điền số".
+    Không bịa thêm phương án trắc nghiệm để giữ đúng dữ liệu gốc.
+  - TRƯỜNG HỢP ĐẶC BIỆT:
+      * Bài 11: câu hỏi 2 phần ("số nào nhiều hơn?" + "nhiều hơn bao nhiêu?")
+        -> type "multipart": 1 phần chọn + 1 phần điền số. Đáp án: Còn lại / 12 lít.
+      * Bài 15: đề THIẾU DỮ KIỆN, có NHIỀU nghiệm hợp lệ (xanh<đỏ, tổng=5).
+        Không thể chấm tự động -> type "open", scored:false (câu khám phá,
+        không tính vào điểm). Có nêu một ví dụ minh hoạ trong lời giải.
+  - Điểm: chấm trên 18 câu (19 câu trừ Bài 15 không chấm). Bài 11 đúng khi
+    cả 2 phần đều đúng.
+  - Chấm số: so sánh theo GIÁ TRỊ (bỏ khoảng trắng, "07"=="7", chấp nhận dấu , .)
+  ============================================================================
+-->
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Toán lớp 2 · Buổi 6 · Nhiều hơn, ít hơn</title>
+<style>
+  :root{
+    --bg1:#eaf6ff; --bg2:#fff6e6;
+    --paper:#ffffff; --ink:#2b3a4a; --muted:#6b7c8c;
+    --green:#1faa59; --green-soft:#e4f7ec;
+    --coral:#ef6b6b; --coral-soft:#fdeaea;
+    --sun:#ffce3a; --sky:#3a9bdc; --grape:#7c6ce0;
+    --line:#e6ecf2;
+    --shadow:0 10px 30px rgba(40,70,110,.12);
+    --radius:22px;
+    --tap:56px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI Rounded","SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,var(--bg1),var(--bg2));
+    min-height:100vh;line-height:1.5;
+    font-size:clamp(17px,2.4vw,20px);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  .screen{display:none;animation:pop .35s ease}
+  .screen.active{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  .card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .center{text-align:center}
+
+  /* ---- Start screen ---- */
+  .mascot{font-size:84px;line-height:1;margin:6px 0 2px}
+  h1{font-size:clamp(26px,6vw,38px);margin:.2em 0;color:var(--sky)}
+  .sub{color:var(--muted);font-size:1.05em;margin:.2em 0 1em}
+  .eyebrow{display:inline-block;background:var(--sun);color:#5a4500;font-weight:800;
+    padding:6px 16px;border-radius:999px;font-size:.85em;letter-spacing:.04em}
+  .namebox{margin:18px auto 6px;max-width:420px;text-align:left}
+  .namebox label{font-weight:700;display:block;margin-bottom:6px}
+  input[type=text],input[type=number]{
+    width:100%;font-size:1.1em;padding:14px 16px;border:3px solid var(--line);
+    border-radius:16px;outline:none;font-family:inherit;background:#fbfdff;color:var(--ink);
+    min-height:var(--tap);
+  }
+  input:focus{border-color:var(--sky);box-shadow:0 0 0 4px #cfe8fb}
+
+  /* ---- Buttons ---- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-family:inherit;font-weight:800;font-size:1.1em;cursor:pointer;
+    border:none;border-radius:18px;padding:16px 26px;min-height:var(--tap);
+    color:#fff;background:var(--sky);box-shadow:0 6px 0 #2f7fb6;transition:transform .08s,box-shadow .08s;
+    -webkit-user-select:none;user-select:none;
+  }
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #2f7fb6}
+  .btn.big{font-size:1.3em;padding:20px 40px;width:auto}
+  .btn.green{background:var(--green);box-shadow:0 6px 0 #16804a}
+  .btn.green:active{box-shadow:0 2px 0 #16804a}
+  .btn.sun{background:var(--sun);color:#5a4500;box-shadow:0 6px 0 #d6a800}
+  .btn.sun:active{box-shadow:0 2px 0 #d6a800}
+  .btn.ghost{background:#fff;color:var(--sky);border:3px solid var(--sky);box-shadow:none}
+  .btn.ghost:active{transform:translateY(2px)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important}
+  .btn:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
+  /* ---- Quiz header / progress ---- */
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .counter{font-weight:800;background:#fff;border-radius:14px;padding:8px 14px;box-shadow:var(--shadow);white-space:nowrap}
+  .pbar{flex:1;height:18px;background:#dfeaf3;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.06)}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--green));border-radius:999px;transition:width .35s}
+  .stars{font-weight:800;white-space:nowrap}
+
+  /* ---- Question card ---- */
+  .qtag{display:inline-block;background:var(--grape);color:#fff;font-weight:800;border-radius:999px;padding:5px 14px;font-size:.85em}
+  .qtag.tl{background:var(--coral)}
+  .qemoji{font-size:46px;display:block;margin:6px 0}
+  .qtext{font-size:1.15em;font-weight:600;margin:6px 0 4px}
+  .hintline{color:var(--muted);font-size:.92em;margin-top:6px}
+
+  .answer-area{margin:18px 0 6px}
+  .numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+  .numrow input{max-width:170px;text-align:center;font-size:1.4em;font-weight:800}
+  .unit{font-weight:700;color:var(--muted)}
+
+  .choices{display:grid;gap:12px;margin-top:6px}
+  .choice{
+    display:flex;align-items:center;gap:12px;background:#fbfdff;border:3px solid var(--line);
+    border-radius:16px;padding:14px 16px;font-size:1.08em;font-weight:600;cursor:pointer;min-height:var(--tap);
+  }
+  .choice:hover{border-color:var(--sky)}
+  .choice.sel{border-color:var(--sky);background:#eaf5ff}
+  .choice .dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--sky);flex:none}
+  .choice.sel .dot{background:var(--sky)}
+
+  textarea{width:100%;min-height:110px;font-family:inherit;font-size:1.05em;padding:14px;border:3px solid var(--line);border-radius:16px;outline:none;background:#fbfdff;color:var(--ink)}
+  textarea:focus{border-color:var(--sky)}
+
+  /* ---- Feedback ---- */
+  .feedback{margin-top:14px;border-radius:16px;padding:16px 18px;font-weight:700;display:none}
+  .feedback.show{display:block;animation:pop .3s}
+  .feedback.ok{background:var(--green-soft);color:#14663b;border:3px solid #bce8cf}
+  .feedback.no{background:var(--coral-soft);color:#9d3030;border:3px solid #f6cccc}
+  .feedback.info{background:#eef0ff;color:#3b3d8a;border:3px solid #d4d7fb}
+  .feedback .big{font-size:1.25em;display:block;margin-bottom:4px}
+  .explain{font-weight:600;color:var(--ink);margin-top:6px;display:none}
+  .explain.show{display:block}
+  .link{background:none;border:none;color:var(--sky);font-weight:800;font-family:inherit;cursor:pointer;text-decoration:underline;font-size:1em;padding:6px 0;min-height:44px}
+
+  /* ---- Result ---- */
+  .scorebig{font-size:clamp(40px,12vw,72px);font-weight:900;color:var(--green);line-height:1}
+  .scorelabel{color:var(--muted);font-weight:700;margin-top:4px}
+  .reviewlist{display:grid;gap:10px;margin:18px 0;text-align:left}
+  .reviewitem{display:flex;align-items:center;gap:12px;background:#fbfdff;border:3px solid var(--line);border-radius:14px;padding:12px 14px}
+  .reviewitem .mark{font-size:1.4em}
+  .reviewitem .qn{font-weight:800;min-width:72px}
+  .reviewitem .ans{color:var(--muted);font-weight:600;margin-left:auto;text-align:right}
+
+  /* ---- Parent corner ---- */
+  details.parent{margin-top:18px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:6px 16px}
+  details.parent summary{cursor:pointer;font-weight:800;padding:12px 0;color:var(--sky);list-style:none}
+  details.parent summary::-webkit-details-marker{display:none}
+  .memo{background:#fff8e8;border:3px solid #ffe6a8;border-radius:14px;padding:14px 16px;margin:10px 0}
+  .memo b{color:#9a6b00}
+  table.key{width:100%;border-collapse:collapse;font-size:.95em}
+  table.key th,table.key td{border-bottom:2px solid var(--line);padding:8px 6px;text-align:left}
+  table.key th{color:var(--muted)}
+  .footnote{color:var(--muted);font-size:.85em;text-align:center;margin-top:22px}
+
+  @media (max-width:480px){
+    .card{padding:18px 16px}
+    .btn.big{width:100%}
+    .reviewitem .ans{flex-basis:100%;text-align:left;margin-left:38px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ START ============ -->
+  <section id="screen-start" class="screen active">
+    <div class="card center">
+      <span class="eyebrow">TOÁN · LỚP 2</span>
+      <div class="mascot">🦉</div>
+      <h1>Buổi 6</h1>
+      <p class="sub">Bài toán <b>nhiều hơn</b>, <b>ít hơn</b> 🌟<br>Cùng luyện tập với cú Mít nhé!</p>
+      <div class="namebox">
+        <label for="kidname">Tên của con là gì?</label>
+        <input id="kidname" type="text" placeholder="Ví dụ: Bé Na" autocomplete="off" maxlength="24">
+      </div>
+      <div class="row">
+        <button class="btn big green" id="btn-start">▶ Bắt đầu</button>
+      </div>
+      <div class="row" id="resume-row" style="display:none">
+        <button class="btn sun" id="btn-resume">↩ Làm tiếp bài đang dở</button>
+      </div>
+
+      <details class="parent">
+        <summary>👩‍🏫 Góc phụ huynh / giáo viên</summary>
+        <div class="memo">
+          <b>Ghi nhớ:</b><br>
+          • Phần hơn / phần kém = hiệu của số lớn và số bé.<br>
+          • Bài toán nhiều hơn → tìm số lớn (Số lớn = Số bé + Phần hơn).<br>
+          • Bài toán ít hơn → tìm số bé (Số bé = Số lớn − Phần kém).
+        </div>
+        <p style="font-weight:600">Bảng đáp án đầy đủ:</p>
+        <div id="answerkey"></div>
+        <p style="color:var(--muted);font-size:.9em">Bài 15 thiếu dữ kiện (nhiều đáp án đúng) nên là câu khám phá, không tính điểm tự động.</p>
+      </details>
+    </div>
+    <p class="footnote">Biên soạn nội dung: Cô giáo Ngô Thị Thắm · Chạy được khi không có Internet.</p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="screen">
+    <div class="topbar">
+      <span class="counter" id="counter">Câu 1/19</span>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <span class="stars" id="stars">⭐ 0</span>
+    </div>
+
+    <div class="card">
+      <div id="q-tag"></div>
+      <span class="qemoji" id="q-emoji">🙂</span>
+      <p class="qtext" id="q-text"></p>
+      <div class="answer-area" id="answer-area"></div>
+
+      <div class="feedback" id="feedback" aria-live="polite">
+        <span class="big" id="fb-head"></span>
+        <button class="link" id="btn-explain" type="button">💡 Xem lời giải</button>
+        <div class="explain" id="fb-explain"></div>
+      </div>
+
+      <div class="row">
+        <button class="btn green" id="btn-check">✓ Kiểm tra</button>
+        <button class="btn" id="btn-next" style="display:none">Tiếp theo ➜</button>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="btn-home2">🏠 Về trang đầu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="screen">
+    <div class="card center">
+      <div class="mascot" id="res-emoji">🎉</div>
+      <h1 id="res-title">Hoàn thành!</h1>
+      <div class="scorebig"><span id="res-correct">0</span>/<span id="res-total">18</span></div>
+      <div class="scorelabel">câu đúng · <span id="res-stars">0</span> ⭐</div>
+      <p class="sub" id="res-msg"></p>
+
+      <div class="reviewlist" id="reviewlist"></div>
+
+      <div class="row">
+        <button class="btn green big" id="btn-retry">🔄 Làm lại bài</button>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="btn-retrywrong" style="display:none">✏️ Làm lại câu chưa đúng</button>
+        <button class="btn ghost" id="btn-home">🏠 Về trang đầu</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+/* ===================== DỮ LIỆU CÂU HỎI (từ Excel) ===================== */
+/* type: number | multipart | open  (không tạo trắc nghiệm giả để giữ đúng dữ liệu gốc) */
+const QUESTIONS = [
+  {id:"tn-01", label:"Bài 1", section:"tn", emoji:"🌸", type:"number", unit:"bông hoa",
+   text:"Minh gấp được 16 bông hoa, Hà gấp được 23 bông hoa. Hỏi Hà gấp nhiều hơn Minh bao nhiêu bông hoa?",
+   answer:7, hint:"Bài “nhiều hơn”: lấy số lớn trừ số bé.", explain:"23 − 16 = 7 (bông hoa)."},
+  {id:"tn-02", label:"Bài 2", section:"tn", emoji:"✏️", type:"number", unit:"chiếc",
+   text:"Lan có 24 chiếc bút chì màu, My có 13 chiếc. Hỏi My có ít hơn Lan bao nhiêu chiếc?",
+   answer:11, hint:"Bài “ít hơn”: lấy số lớn trừ số bé.", explain:"24 − 13 = 11 (chiếc)."},
+  {id:"tn-03", label:"Bài 3", section:"tn", emoji:"👦", type:"number", unit:"tuổi",
+   text:"Anh hơn em 9 tuổi. Hỏi khi em 17 tuổi thì anh bao nhiêu tuổi?",
+   answer:26, hint:"Anh nhiều hơn nên lấy cộng.", explain:"17 + 9 = 26 (tuổi)."},
+  {id:"tn-04", label:"Bài 4", section:"tn", emoji:"🌽", type:"number", unit:"kg",
+   text:"Bao ngô nặng 37kg, bao ngô nhẹ hơn bao gạo 12kg. Hỏi bao gạo nặng bao nhiêu ki-lô-gam?",
+   answer:49, hint:"Bao gạo nặng hơn nên lấy cộng.", explain:"37 + 12 = 49 (kg)."},
+  {id:"tn-05", label:"Bài 5", section:"tn", emoji:"🧑‍🏫", type:"number", unit:"bạn",
+   text:"Lớp 2A có 18 bạn nữ. Số bạn nam là số tròn chục có hàng chục bằng 1. Hỏi số bạn nữ hơn số bạn nam mấy bạn?",
+   answer:8, hint:"Số tròn chục có hàng chục bằng 1 là 10.", explain:"Bạn nam = 10. 18 − 10 = 8 (bạn)."},
+  {id:"tn-06", label:"Bài 6", section:"tn", emoji:"👫", type:"number", unit:"bạn",
+   text:"Lớp 2A có 35 bạn, lớp 2B ít hơn lớp 2A 5 bạn. Hỏi lớp 2B có bao nhiêu bạn?",
+   answer:30, hint:"Lớp 2B ít hơn nên lấy trừ.", explain:"35 − 5 = 30 (bạn)."},
+  {id:"tn-07", label:"Bài 7", section:"tn", emoji:"📏", type:"number", unit:"cm",
+   text:"Sợi dây thứ nhất dài 25cm, sợi dây thứ hai ngắn hơn sợi dây thứ nhất 5cm. Sợi dây thứ hai dài bao nhiêu xăng-ti-mét?",
+   answer:20, hint:"Ngắn hơn nên lấy trừ.", explain:"25 − 5 = 20 (cm)."},
+  {id:"tn-08", label:"Bài 8", section:"tn", emoji:"🔵", type:"number", unit:"viên bi",
+   text:"Hải có 45 viên bi. Hải có nhiều hơn Hùng 3 chục viên bi. Hỏi Hùng có bao nhiêu viên bi?",
+   answer:15, hint:"3 chục là 30. Hùng ít hơn nên lấy trừ.", explain:"45 − 30 = 15 (viên bi)."},
+  {id:"tn-09", label:"Bài 9", section:"tn", emoji:"👧", type:"number", unit:"tuổi",
+   text:"Mẹ sinh Lan lúc mẹ 25 tuổi. Hỏi khi mẹ 45 tuổi thì Lan bao nhiêu tuổi?",
+   answer:20, hint:"Lan kém mẹ đúng 25 tuổi.", explain:"45 − 25 = 20 (tuổi)."},
+  {id:"tn-10", label:"Bài 10", section:"tn", emoji:"⚖️", type:"number", unit:"kg",
+   text:"Bao gạo và bao đường cân nặng 98 kg. Bao đường nặng 50 kg. Hỏi bao gạo nặng bao nhiêu ki-lô-gam?",
+   answer:48, hint:"Lấy tổng trừ phần đã biết.", explain:"98 − 50 = 48 (kg)."},
+  {id:"tn-11", label:"Bài 11", section:"tn", emoji:"🫙", type:"multipart",
+   text:"Một thùng nước mắm có 36 lít. Bác chủ hàng đã bán đi 12 lít. Hỏi số mắm đã bán và số mắm còn lại, số nào nhiều hơn và nhiều hơn bao nhiêu lít?",
+   parts:[
+     {prompt:"Số mắm nào nhiều hơn?", type:"choice", choices:["Đã bán","Còn lại"], answer:"Còn lại"},
+     {prompt:"Nhiều hơn bao nhiêu lít?", type:"number", unit:"lít", answer:12}
+   ],
+   hint:"Còn lại = 36 − 12 = 24 lít. So sánh 24 với 12.",
+   explain:"Còn lại 24 lít, đã bán 12 lít. Còn lại nhiều hơn: 24 − 12 = 12 (lít)."},
+  {id:"tn-12", label:"Bài 12", section:"tn", emoji:"🔵", type:"number", unit:"viên bi",
+   text:"Nam có 48 viên bi. Hùng ít hơn Nam 7 viên bi. Hỏi Hùng có bao nhiêu viên bi?",
+   answer:41, hint:"Ít hơn nên lấy trừ.", explain:"48 − 7 = 41 (viên bi)."},
+  {id:"tn-13", label:"Bài 13", section:"tn", emoji:"🧒", type:"number", unit:"tuổi",
+   text:"Anh hơn em 3 tuổi. Hỏi khi anh 23 tuổi thì em bao nhiêu tuổi?",
+   answer:20, hint:"Em ít hơn anh 3 tuổi.", explain:"23 − 3 = 20 (tuổi)."},
+  {id:"tn-14", label:"Bài 14", section:"tn", emoji:"🥚", type:"number", unit:"quả",
+   text:"Mẹ mua về số quả trứng gà là số tròn chục có hàng chục bằng 4. Số trứng vịt ít hơn trứng gà là số lớn nhất có một chữ số. Hỏi mẹ mua bao nhiêu quả trứng vịt?",
+   answer:31, hint:"Trứng gà = 40. Số lớn nhất có một chữ số = 9.", explain:"40 − 9 = 31 (quả trứng vịt)."},
+  {id:"tn-15", label:"Bài 15", section:"tn", emoji:"🎨", type:"open", scored:false,
+   text:"Lan có 5 tấm bìa gồm các màu xanh, đỏ, vàng. Số bìa xanh ít hơn số bìa đỏ. Hỏi Lan có bao nhiêu bìa xanh, bao nhiêu bìa đỏ, bao nhiêu bìa vàng?",
+   hint:"Đề có nhiều cách đúng — con thử ghi một cách nhé!",
+   explain:"Đề này có nhiều đáp án đúng (chỉ cần xanh + đỏ + vàng = 5 và xanh < đỏ). Ví dụ: xanh 1, đỏ 2, vàng 2. Đây là câu khám phá, không tính điểm."},
+
+  {id:"tl-01", label:"Câu 1", section:"tl", emoji:"📚", type:"number", unit:"quyển",
+   text:"Hà có 21 quyển vở, Hà ít hơn Lan 12 quyển. Hỏi Lan có bao nhiêu quyển vở?",
+   answer:33, hint:"Lan nhiều hơn nên lấy cộng.", explain:"21 + 12 = 33 (quyển vở)."},
+  {id:"tl-02", label:"Câu 2", section:"tl", emoji:"👨‍👩‍👧", type:"number", unit:"tuổi",
+   text:"Bố năm nay 36 tuổi, Bố hơn mẹ 6 tuổi. Hỏi năm nay mẹ bao nhiêu tuổi?",
+   answer:30, hint:"Mẹ ít tuổi hơn bố.", explain:"36 − 6 = 30 (tuổi)."},
+  {id:"tl-03", label:"Câu 3", section:"tl", emoji:"📐", type:"number", unit:"cm",
+   text:"Bé Mai cao 98cm, bé Mai cao hơn bé Hà 13cm. Hỏi bé Hà cao bao nhiêu xăng-ti-mét?",
+   answer:85, hint:"Bé Hà thấp hơn nên lấy trừ.", explain:"98 − 13 = 85 (cm)."},
+  {id:"tl-04", label:"Câu 4", section:"tl", emoji:"🌳", type:"number", unit:"cây",
+   text:"Trong vườn có 34 cây cam. Số cây bưởi ít hơn số cây cam 12 cây. Hỏi trong vườn có bao nhiêu cây bưởi?",
+   answer:22, hint:"Cây bưởi ít hơn nên lấy trừ.", explain:"34 − 12 = 22 (cây bưởi)."}
+];
+
+const TOTAL = QUESTIONS.length;                       // 19
+const SCORABLE = QUESTIONS.filter(q=>q.scored!==false).length; // 18
+const STORE_KEY = "toan_l2_buoi6_v1";
+
+/* ===================== TRẠNG THÁI ===================== */
+let state = null; // {name, idx, results:{}, order:[...]}
+
+function freshState(name){
+  return { name:name||"", idx:0, results:{}, finished:false };
+}
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){ try{ const s=localStorage.getItem(STORE_KEY); return s?JSON.parse(s):null; }catch(e){ return null; } }
+function clearSave(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+
+/* ===================== HÀM TIỆN ÍCH ===================== */
+const $ = sel => document.querySelector(sel);
+function show(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $("#"+id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function normNum(v){
+  if(v===null||v===undefined) return null;
+  let s = String(v).trim().replace(/\s+/g,"").replace(",",".");
+  if(s==="") return null;
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+function countCorrect(){
+  let c=0;
+  QUESTIONS.forEach(q=>{ if(q.scored!==false && state.results[q.id]==="correct") c++; });
+  return c;
+}
+
+/* ===================== RENDER CÂU HỎI ===================== */
+function renderQuestion(){
+  const q = QUESTIONS[state.idx];
+  $("#counter").textContent = "Câu "+(state.idx+1)+"/"+TOTAL;
+  $("#pfill").style.width = ((state.idx)/TOTAL*100)+"%";
+  $("#stars").textContent = "⭐ "+countCorrect();
+
+  $("#q-tag").innerHTML = '<span class="qtag '+(q.section==="tl"?"tl":"")+'">'+q.label+
+        (q.section==="tl"?" · Tự luận":"")+'</span>';
+  $("#q-emoji").textContent = q.emoji||"🙂";
+  $("#q-text").textContent = q.text;
+
+  const area = $("#answer-area");
+  area.innerHTML = "";
+
+  if(q.type==="number"){
+    area.innerHTML =
+      '<div class="numrow">'+
+      '<input id="num-input" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="?" aria-label="Nhập đáp án">'+
+      (q.unit?'<span class="unit">'+q.unit+'</span>':'')+
+      '</div>'+(q.hint?'<p class="hintline">💭 '+q.hint+'</p>':'');
+  }
+  else if(q.type==="multipart"){
+    let html = "";
+    q.parts.forEach((p,i)=>{
+      html += '<p class="qtext" style="font-size:1em;margin-top:10px">'+(i+1)+'. '+p.prompt+'</p>';
+      if(p.type==="choice"){
+        html += '<div class="choices" data-part="'+i+'">';
+        p.choices.forEach(c=>{
+          html += '<div class="choice" role="button" tabindex="0" data-val="'+c+'"><span class="dot"></span><span>'+c+'</span></div>';
+        });
+        html += '</div>';
+      }else{ // number part
+        html += '<div class="numrow"><input class="num-part" data-part="'+i+'" type="number" inputmode="numeric" placeholder="?" aria-label="Nhập số">'+
+                (p.unit?'<span class="unit">'+p.unit+'</span>':'')+'</div>';
+      }
+    });
+    html += q.hint?'<p class="hintline">💭 '+q.hint+'</p>':'';
+    area.innerHTML = html;
+    // choice selection
+    area.querySelectorAll(".choices").forEach(grp=>{
+      grp.querySelectorAll(".choice").forEach(ch=>{
+        const pick=()=>{ grp.querySelectorAll(".choice").forEach(x=>x.classList.remove("sel")); ch.classList.add("sel"); };
+        ch.addEventListener("click",pick);
+        ch.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();} });
+      });
+    });
+  }
+  else if(q.type==="open"){
+    area.innerHTML =
+      '<div class="feedback info show" style="margin-top:0">✨ Đây là câu <b>khám phá</b> có nhiều cách đúng — không tính điểm. Con thử ghi một cách của mình nhé!</div>'+
+      '<textarea id="open-input" placeholder="Ví dụ: xanh 1, đỏ 2, vàng 2"></textarea>'+
+      (q.hint?'<p class="hintline">💭 '+q.hint+'</p>':'');
+  }
+
+  // nút
+  const answered = !!state.results[q.id+":done"];
+  resetFeedback();
+  if(answered){
+    // hiển thị lại trạng thái đã trả lời
+    showFeedbackFor(q, state.results[q.id]==="correct", true);
+    $("#btn-check").style.display="none";
+    $("#btn-next").style.display="";
+  }else{
+    $("#btn-check").style.display = (q.type==="open") ? "none" : "";
+    $("#btn-next").style.display  = (q.type==="open") ? "" : "none";
+    if(q.type==="open"){ $("#btn-next").textContent = (state.idx===TOTAL-1)?"Xem kết quả 🎉":"Tiếp theo ➜"; }
+  }
+  $("#btn-next").textContent = (state.idx===TOTAL-1)?"Xem kết quả 🎉":"Tiếp theo ➜";
+}
+
+function resetFeedback(){
+  const fb=$("#feedback"); fb.className="feedback"; $("#fb-head").textContent="";
+  $("#fb-explain").className="explain"; $("#fb-explain").textContent="";
+}
+
+/* ===================== CHẤM ===================== */
+function checkAnswer(){
+  const q = QUESTIONS[state.idx];
+  let correct=false, missing=false;
+
+  if(q.type==="number"){
+    const val = normNum($("#num-input").value);
+    if(val===null){ missing=true; }
+    else correct = (val===q.answer);
+  }
+  else if(q.type==="multipart"){
+    let allOk=true, anyMissing=false;
+    q.parts.forEach((p,i)=>{
+      if(p.type==="choice"){
+        const sel=document.querySelector('.choices[data-part="'+i+'"] .choice.sel');
+        if(!sel){ anyMissing=true; allOk=false; }
+        else if(sel.dataset.val!==p.answer){ allOk=false; }
+      }else{
+        const inp=document.querySelector('.num-part[data-part="'+i+'"]');
+        const val=normNum(inp.value);
+        if(val===null){ anyMissing=true; allOk=false; }
+        else if(val!==p.answer){ allOk=false; }
+      }
+    });
+    missing=anyMissing; correct=allOk;
+  }
+
+  if(missing){
+    const fb=$("#feedback"); fb.className="feedback info show";
+    $("#fb-head").textContent="🤔 Con điền/chọn đáp án rồi bấm Kiểm tra nhé!";
+    $("#btn-explain").style.display="none";
+    return;
+  }
+
+  state.results[q.id] = correct ? "correct":"wrong";
+  state.results[q.id+":done"] = true;
+  save();
+  showFeedbackFor(q, correct, false);
+  $("#stars").textContent="⭐ "+countCorrect();
+  $("#btn-check").style.display="none";
+  $("#btn-next").style.display="";
+}
+
+function showFeedbackFor(q, correct, replay){
+  const fb=$("#feedback");
+  $("#btn-explain").style.display="";
+  if(correct){
+    fb.className="feedback ok show";
+    $("#fb-head").textContent = replay ? "✅ Con đã làm đúng câu này!" : "🎉 Chính xác! Con giỏi quá!";
+  }else{
+    fb.className="feedback no show";
+    $("#fb-head").textContent = replay ? "↺ Câu này con chưa đúng — không sao cả!" : "💪 Gần đúng rồi! Mình cùng xem nhé.";
+  }
+  $("#fb-explain").textContent = q.explain || "";
+}
+
+/* ===================== ĐIỀU HƯỚNG ===================== */
+function nextQuestion(){
+  if(state.idx < TOTAL-1){
+    state.idx++; save(); renderQuestion();
+  }else{
+    finishQuiz();
+  }
+}
+
+function finishQuiz(){
+  state.finished=true; save();
+  const correct=countCorrect();
+  $("#res-correct").textContent=correct;
+  $("#res-total").textContent=SCORABLE;
+  $("#res-stars").textContent=correct;
+  $("#pfill").style.width="100%";
+
+  const ratio=correct/SCORABLE;
+  let emoji,title,msg;
+  if(ratio===1){ emoji="🏆"; title="Tuyệt vời!"; msg="Con làm đúng tất cả các câu! Cú Mít tự hào về con."; }
+  else if(ratio>=0.7){ emoji="🌟"; title="Giỏi lắm!"; msg="Con làm rất tốt. Xem lại vài câu rồi thử lại nhé!"; }
+  else if(ratio>=0.4){ emoji="😊"; title="Cố lên!"; msg="Con đã cố gắng rồi. Mình cùng luyện thêm cho giỏi hơn nha!"; }
+  else { emoji="🤗"; title="Không sao đâu!"; msg="Sai một chút cũng không sao. Làm lại lần nữa con sẽ tiến bộ!"; }
+  const kid = state.name ? (state.name+" ơi, ") : "";
+  $("#res-emoji").textContent=emoji; $("#res-title").textContent=title;
+  $("#res-msg").textContent=kid+msg;
+
+  // review list
+  const list=$("#reviewlist"); list.innerHTML="";
+  let hasWrong=false;
+  QUESTIONS.forEach(q=>{
+    const r=state.results[q.id];
+    let mark, ans;
+    if(q.scored===false){ mark="✨"; ans="câu khám phá"; }
+    else if(r==="correct"){ mark="✅"; ans=""; }
+    else { mark="❌"; hasWrong=true;
+      ans = q.type==="multipart" ? "Còn lại · 12 lít" : ("Đáp án: "+q.answer+(q.unit?" "+q.unit:""));
+    }
+    list.innerHTML += '<div class="reviewitem"><span class="mark">'+mark+'</span>'+
+      '<span class="qn">'+q.label+'</span>'+
+      (ans?'<span class="ans">'+ans+'</span>':'')+'</div>';
+  });
+  $("#btn-retrywrong").style.display = hasWrong ? "" : "none";
+  show("screen-result");
+}
+
+/* ===================== BẢNG ĐÁP ÁN (góc phụ huynh) ===================== */
+function buildAnswerKey(){
+  let rows='<table class="key"><tr><th>Bài</th><th>Đáp án</th></tr>';
+  QUESTIONS.forEach(q=>{
+    let a;
+    if(q.scored===false) a="nhiều đáp án (xem lời giải)";
+    else if(q.type==="multipart") a="Còn lại · nhiều hơn 12 lít";
+    else a=q.answer+(q.unit?" "+q.unit:"");
+    rows+='<tr><td>'+q.label+'</td><td>'+a+'</td></tr>';
+  });
+  rows+='</table>';
+  $("#answerkey").innerHTML=rows;
+}
+
+/* ===================== KHỞI ĐỘNG / SỰ KIỆN ===================== */
+function startQuiz(reset){
+  if(reset||!state){ state=freshState($("#kidname").value.trim()); }
+  state.finished=false;
+  save(); renderQuestion(); show("screen-quiz");
+}
+function retryAll(){ clearSave(); state=freshState(state?state.name:""); save(); renderQuestion(); show("screen-quiz"); }
+function retryWrong(){
+  // đặt lại các câu sai, nhảy tới câu sai đầu tiên
+  let first=-1;
+  QUESTIONS.forEach((q,i)=>{
+    if(q.scored!==false && state.results[q.id]==="wrong"){
+      delete state.results[q.id]; delete state.results[q.id+":done"];
+      if(first<0) first=i;
+    }
+  });
+  if(first<0) first=0;
+  state.idx=first; state.finished=false; save(); renderQuestion(); show("screen-quiz");
+}
+function goHome(){ show("screen-start"); refreshResumeBtn(); }
+function refreshResumeBtn(){
+  const s=load();
+  const can = s && !s.finished && (s.idx>0 || Object.keys(s.results||{}).length>0);
+  $("#resume-row").style.display = can ? "" : "none";
+  if(s && s.name) $("#kidname").value=s.name;
+}
+
+window.addEventListener("DOMContentLoaded",()=>{
+  buildAnswerKey();
+  // khôi phục state nếu có
+  const saved=load();
+  if(saved) state=saved;
+  refreshResumeBtn();
+
+  $("#btn-start").addEventListener("click",()=>startQuiz(true));
+  $("#btn-resume").addEventListener("click",()=>{ if(load()){ state=load(); startQuiz(false);} });
+  $("#btn-check").addEventListener("click",checkAnswer);
+  $("#btn-next").addEventListener("click",nextQuestion);
+  $("#btn-explain").addEventListener("click",()=>$("#fb-explain").classList.toggle("show"));
+  $("#btn-retry").addEventListener("click",retryAll);
+  $("#btn-retrywrong").addEventListener("click",retryWrong);
+  $("#btn-home").addEventListener("click",goHome);
+  $("#btn-home2").addEventListener("click",goHome);
+
+  // Enter để kiểm tra nhanh ở câu điền số
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Enter" && $("#screen-quiz").classList.contains("active")){
+      if($("#btn-check").style.display!=="none") checkAnswer();
+      else if($("#btn-next").style.display!=="none") nextQuestion();
+    }
+  });
+
+  /* ---- TỰ KIỂM TRA (mở Console F12 để xem) ---- */
+  try{
+    console.log("%c[Tự kiểm tra dữ liệu]","font-weight:bold");
+    console.assert(TOTAL===19,"❌ Phải có 19 câu, đang có "+TOTAL);
+    console.log("• Tổng số câu:",TOTAL,"(Excel: 19) →",TOTAL===19?"OK":"SAI");
+    console.log("• Số câu chấm điểm:",SCORABLE,"(Bài 15 không chấm) →",SCORABLE===18?"OK":"SAI");
+    let bad=[];
+    QUESTIONS.forEach(q=>{
+      if(q.scored===false) return;
+      if(q.type==="number" && typeof q.answer!=="number") bad.push(q.label);
+      if(q.type==="multipart" && !(q.parts&&q.parts.every(p=>p.answer!==undefined))) bad.push(q.label);
+    });
+    console.log("• Câu thiếu đáp án hợp lệ:", bad.length?bad.join(", "):"không có →",bad.length?"SAI":"OK");
+    const ids=new Set(QUESTIONS.map(q=>q.id));
+    console.log("• ID không trùng:", ids.size===TOTAL?"OK":"SAI");
+  }catch(err){ console.warn("Self-check error:",err); }
+});
+</script>
+</body>
+</html>
